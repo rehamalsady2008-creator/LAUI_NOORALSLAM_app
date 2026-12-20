@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+dev-dist/
+reference_frames/
+.gradle/
+**/Pods/
+xcuserdata/
+*.xcuserstate

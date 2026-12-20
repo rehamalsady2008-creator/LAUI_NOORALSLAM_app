@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#145A45"/>
+  <rect x="28" y="28" width="456" height="456" rx="76" fill="none" stroke="#D4AF61" stroke-width="6" stroke-opacity="0.65"/>
+  <!-- 8-point Islamic geometric star -->
+  <g transform="translate(256,256)">
+    <rect x="-112" y="-112" width="224" height="224" rx="18" fill="none" stroke="#D4AF61" stroke-width="10"/>
+    <rect x="-112" y="-112" width="224" height="224" rx="18" fill="none" stroke="#D4AF61" stroke-width="10" transform="rotate(45)"/>
+    <!-- Open Mushaf book symbol -->
+    <path d="M-74,-34 C-40,-46 -12,-38 0,-22 C12,-38 40,-46 74,-34 L74,48 C40,36 12,44 0,60 C-12,44 -40,36 -74,48 Z" fill="#FAF6EE" stroke="#D4AF61" stroke-width="6" stroke-linejoin="round"/>
+    <line x1="0" y1="-22" x2="0" y2="60" stroke="#145A45" stroke-width="4"/>
+    <circle cx="0" cy="-76" r="10" fill="#D4AF61"/>
+  </g>
+</svg>

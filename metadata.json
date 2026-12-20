@@ -1,0 +1,6 @@
+{
+  "name": "مصحف النور",
+  "description": "تطبيق مصحف النور للقرآن الكريم كاملًا بالرسم العثماني مع تفسير السعدي وابن كثير، مكتبة القراء، التسميع الذكي، الحفظ والمراجعة، وأحكام التجويد.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

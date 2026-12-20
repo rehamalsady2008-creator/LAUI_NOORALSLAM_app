@@ -1,0 +1,270 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-ui: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    --font-quran: 'Amiri Quran', 'Amiri', serif;
+    --font-display: 'Amiri', serif;
+    --noor-primary: #6c49a4;
+    --noor-primary-deep: #4b326e;
+    --noor-gold: #d6b66f;
+    --noor-bg: #f7f4fb;
+    --noor-ink: #30253d;
+    color-scheme: light;
+  }
+
+  :root.dark {
+    --noor-primary: #b99adf;
+    --noor-primary-deep: #8e6bbd;
+    --noor-gold: #e0c37f;
+    --noor-bg: #15111c;
+    --noor-ink: #f4eef8;
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-ui);
+    scroll-behavior: smooth;
+    touch-action: manipulation;
+    overscroll-behavior-y: contain;
+    -webkit-text-size-adjust: 100%;
+    background: var(--noor-bg);
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--noor-bg);
+    background-image: radial-gradient(ellipse at 8% 8%, rgba(133, 98, 177, 0.07), transparent 30%), radial-gradient(ellipse at 94% 42%, rgba(214, 182, 111, 0.055), transparent 27%);
+    color: var(--noor-ink);
+    font-family: var(--font-ui);
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  input,
+  textarea,
+  select {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--noor-primary);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: #38254e;
+    background: #e5d6f4;
+  }
+}
+
+.font-quran {
+  font-family: var(--font-quran);
+  font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.noor-pattern::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23f7e8be' stroke-width='1'%3E%3Cpath d='M44 5 51 19 66 12 62 28 78 32 65 43 78 55 62 59 66 75 51 68 44 83 37 68 22 75 26 59 10 55 23 43 10 32 26 28 22 12 37 19Z'/%3E%3Ccircle cx='44' cy='44' r='19'/%3E%3Cpath d='M44 25v38M25 44h38M31 31l26 26M57 31 31 57'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 88px 88px;
+  mask-image: linear-gradient(125deg, black, transparent 72%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(108, 73, 164, 0.24);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(214, 182, 111, 0.28);
+}
+
+/* Safe area padding for mobile bottom navigation */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes noor-glow {
+  0%, 100% { opacity: 0.3; transform: scale(0.98); }
+  50% { opacity: 0.55; transform: scale(1.03); }
+}
+
+.noor-glow {
+  animation: noor-glow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* Immersive Quran reader. This decorative border does not claim to reproduce a printed page. */
+.mushaf-app-frame {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #050505;
+  color: #f4f4f4;
+}
+.mushaf-app-main {
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mushaf-reader-shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: max(6px, env(safe-area-inset-top, 0px)) 0 env(safe-area-inset-bottom, 0px);
+  background: #f8f6f0;
+  color: #201c17;
+}
+.mushaf-reader-shell.is-night { background: #000; color: #f3f3f3; color-scheme: dark; }
+.mushaf-reader-shell.is-day { color-scheme: light; }
+.mushaf-reader-topbar {
+  width: min(100%, 1050px);
+  min-height: 48px;
+  margin: 0 auto;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  direction: ltr;
+}
+.mushaf-topbar-button {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d1c7b5;
+  border-radius: 12px;
+  background: #fff;
+  color: #28231d;
+}
+.is-night .mushaf-topbar-button { border-color: #555; background: #090909; color: #f3f3f3; }
+.mushaf-topbar-title {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 5px 8px;
+  text-align: center;
+  direction: rtl;
+}
+.mushaf-topbar-title::before,
+.mushaf-topbar-title::after { content: ""; height: 1px; flex: 1; background: #aaa; opacity: .55; }
+.mushaf-action-toolbar { width: min(calc(100% - 16px), 1050px); margin: 0 auto; }
+.is-night .mushaf-action-toolbar { border-color: #383838 !important; background: #090909 !important; color: #eee !important; }
+.is-night .mushaf-action-toolbar button { border-color: #444 !important; background-color: #111 !important; color: #eee !important; }
+.mushaf-page-frame {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 8px solid #c5b693;
+  background: #fffdf7;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .1);
+}
+.is-night .mushaf-page-frame {
+  border: 8px solid transparent;
+  border-radius: 2px;
+  background: linear-gradient(#050505, #050505) padding-box, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke='%237f7f7f' stroke-width='.75'%3E%3Cpath d='M13 1 16 7 23 5 20 12 25 17 18 18 13 25 8 18 1 20 5 12 2 6 9 7Z'/%3E%3Ccircle cx='13' cy='13' r='4.3'/%3E%3Cpath d='M13 8v10M8 13h10'/%3E%3C/g%3E%3C/svg%3E") border-box;
+  box-shadow: none;
+}
+.mushaf-page-meta, .mushaf-page-footer { flex-shrink: 0; border-color: #ddd3bf; background: #f4eedf; color: #554a37; }
+.is-night .mushaf-page-meta, .is-night .mushaf-page-footer { border-color: #333; background: #050505; color: #eee; }
+.mushaf-page-content { flex: 1; background: transparent; }
+.mushaf-surah-banner { border-color: #b8a578; background: #f6f0e4; }
+.is-night .mushaf-surah-banner { border-color: #686868; background: #050505; }
+.is-night .mushaf-surah-banner h2 { color: #f2f2f2 !important; }
+.is-night .mushaf-surah-banner > div { color: #bdbdbd !important; }
+.mushaf-quran-text { color: #191714; }
+.is-night .mushaf-quran-text { color: #f7f7f7; }
+.mushaf-page-nav { border-color: #c8b995; background: #fffdf7; color: #28231d; }
+.is-night .mushaf-page-nav, .is-night .mushaf-footer-icon { border-color: #505050; background: #090909; color: #ededed; }
+.mushaf-footer-icon {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c8b995;
+  border-radius: 9px;
+  background: #fffdf7;
+  color: #3d3932;
+}
+.mushaf-footer-icon.is-active { color: #d4af61; border-color: #8d774c; }
+.mushaf-page-note { color: #777; text-align: center; }
+.is-night .mushaf-page-note { color: #929292; }
+.mushaf-index-panel { height: min(88vh, 900px); color-scheme: light; }
+.mushaf-index-content { min-height: 0; flex: 1; }
+.is-night .mushaf-index-panel { color-scheme: dark; background: #050505 !important; color: #f0f0f0; border-color: #444 !important; }
+.is-night .mushaf-index-panel input { background: #111 !important; color: #f4f4f4 !important; border-color: #444 !important; }
+.is-night .mushaf-index-tabs, .is-night .mushaf-parts-tabs { background: #111 !important; border: 1px solid #333; }
+.is-night .mushaf-index-tab-active { background: #252525 !important; color: #fff !important; box-shadow: none !important; }
+.is-night .mushaf-index-rows button { border-color: #333 !important; background: transparent !important; color: #eee !important; }
+.is-night .mushaf-index-rows button:hover { background: #151515 !important; border-color: #777 !important; }
+.mushaf-parts-tabs button { min-height: 38px; border-radius: 7px; font-size: 12px; }
+.mushaf-parts-active { background: #333; color: #fff; }
+.mushaf-parts-inactive { background: transparent; color: #aaa; }
+@media (min-width: 1024px) {
+  .mushaf-reader-shell { padding: 10px 16px 16px; gap: 10px; }
+  .mushaf-page-frame { min-height: 70vh; }
+}
+@media (max-width: 420px) {
+  .mushaf-page-frame, .is-night .mushaf-page-frame { border-width: 6px; }
+  .mushaf-page-nav span { display: none; }
+}
